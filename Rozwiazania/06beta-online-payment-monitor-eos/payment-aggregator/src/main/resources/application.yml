@@ -1,0 +1,16 @@
+server:
+  port: 9024
+kafka:
+  url: localhost:9092
+  online-payment-topic: online-payment
+  # kompaktowany topik ze stanem agregatów - utwórz ręcznie w AKHQ: 4 partycje, cleanup.policy=compact
+  aggregation-topic: payment-aggregation
+  # nowa grupa, żeby 6-beta policzyło płatności od początku, niezależnie od offsetów z ćwiczenia 6
+  group-id: payment-aggregator-eos
+  # stały identyfikator instancji w grupie (static membership)
+  instance-id: payment-aggregator-eos-1
+  # stały transactional.id (jedna instancja); przy kilku instancjach każda musi mieć inny
+  transactional-id: payment-aggregator-eos-1
+aggregator:
+  # symulacja awarii: co N-ta transakcja rzuca wyjątek przed commitem (0 = wyłączone)
+  fail-every-n-transactions: 0
